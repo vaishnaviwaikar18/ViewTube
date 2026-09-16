@@ -1,5 +1,5 @@
 import CategoryBar from "../components/Categorybar";
-import VideoCard from "../components/VideoCardbar";
+import VideoCard from "../components/VideoCard";
 
 function Home() {
   const videos = [
