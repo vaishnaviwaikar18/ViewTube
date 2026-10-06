@@ -1,4 +1,4 @@
-function CategoryBar() {
+function CategoryBar({ selectedCategory, onCategoryChange }) {
   const categories = [
     "All",
     "Music",
@@ -11,7 +11,13 @@ function CategoryBar() {
   return (
     <nav className="category-bar" aria-label="Video categories">
       {categories.map((category) => (
-        <button key={category}>{category}</button>
+        <button
+          key={category}
+          className={selectedCategory === category ? "active" : ""}
+          onClick={() => onCategoryChange(category)}
+        >
+          {category}
+        </button>
       ))}
     </nav>
   );
