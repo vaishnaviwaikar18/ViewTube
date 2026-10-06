@@ -1,6 +1,7 @@
 import { useState } from "react";
 import CategoryBar from "../components/CategoryBar";
 import VideoCard from "../components/VideoCard";
+import { videos } from "../data/videos";
 
 function Home({ searchTerm }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
