@@ -286,3 +286,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+.no-results {
+  padding: 40px 0;
+  text-align: center;
+  color: #606060;
+  font-size: 16px;
+}

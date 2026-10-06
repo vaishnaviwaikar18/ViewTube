@@ -1,7 +1,7 @@
-import CategoryBar from "../components/Categorybar";
+import CategoryBar from "../components/CategoryBar";
 import VideoCard from "../components/VideoCard";
 
-function Home() {
+function Home({ searchTerm }) {
   const videos = [
     {
       id: 1,
@@ -53,15 +53,29 @@ function Home() {
     },
   ];
 
+  const filteredVideos = videos.filter((video) => {
+    const query = searchTerm.toLowerCase().trim();
+
+    return (
+      video.title.toLowerCase().includes(query) ||
+      video.channel.toLowerCase().includes(query) ||
+      video.thumbnail.toLowerCase().includes(query)
+    );
+  });
+
   return (
     <main className="home">
       <CategoryBar />
 
       <section className="video-grid" aria-label="Recommended videos">
-        {videos.map((video) => (
+        {filteredVideos.map((video) => (
           <VideoCard key={video.id} video={video} />
         ))}
       </section>
+
+      {filteredVideos.length === 0 && (
+        <p className="no-results">No videos found.</p>
+      )}
     </main>
   );
 }

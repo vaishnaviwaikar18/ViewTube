@@ -1,4 +1,13 @@
-function Navbar() {
+import { useState } from "react";
+
+function Navbar({ onSearch }) {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    onSearch(searchTerm);
+  }
+
   return (
     <header className="navbar">
       <div className="navbar__left">
@@ -12,11 +21,13 @@ function Navbar() {
         </a>
       </div>
 
-      <form className="navbar__search">
+      <form className="navbar__search" onSubmit={handleSubmit}>
         <input
           type="search"
           placeholder="Search"
           aria-label="Search videos"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
         />
 
         <button type="submit" aria-label="Search">
