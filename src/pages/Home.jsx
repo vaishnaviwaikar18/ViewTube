@@ -1,117 +1,115 @@
-import { useState } from "react";
-import CategoryBar from "../components/CategoryBar";
+
+import { useEffect, useState } from "react";
+import CategoryBar from "../components/Categorybar";
 import VideoCard from "../components/VideoCard";
-import { videos } from "../data/videos";
 
 function Home({ searchTerm }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const videos = [
+  const [videos, setVideos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  {
-    id: 1,
-    title: "Learn React JS From Scratch",
-    channel: "Code Academy",
-    views: "125K",
-    uploaded: "2 days ago",
-    thumbnail: "React JS",
-    category: "Education",
-  },
-  {
-    id: 2,
-    title: "JavaScript Projects for Beginners",
-    channel: "Dev World",
-    views: "89K",
-    uploaded: "5 days ago",
-    thumbnail: "JavaScript",
-    category: "Education",
-  },
-  {
-    id: 3,
-    title: "How Does the Internet Work?",
-    channel: "Tech Explained",
-    views: "210K",
-    uploaded: "1 week ago",
-    thumbnail: "Technology",
-    category: "Technology",
-  },
-  {
-    id: 4,
-    title: "Build Your First Website",
-    channel: "Web School",
-    views: "56K",
-    uploaded: "3 days ago",
-    thumbnail: "Web Development",
-    category: "Education",
-  },
-  {
-    id: 5,
-    title: "Python Programming Basics",
-    channel: "Code Academy",
-    views: "178K",
-    uploaded: "4 days ago",
-    thumbnail: "Python",
-    category: "Education",
-  },
-  {
-    id: 6,
-    title: "Git and GitHub Complete Guide",
-    channel: "Developer Hub",
-    views: "94K",
-    uploaded: "1 week ago",
-    thumbnail: "Git & GitHub",
-    category: "Technology",
-  },
-];
-  
+  // Fetch videos from MongoDB through the backend API
+  useEffect(() => {
+    const controller = new AbortController();
 
- const filteredVideos = videos.filter((video) => {
-  const query = searchTerm.toLowerCase().trim();
+    async function fetchVideos() {
+      try {
+        setLoading(true);
+        setError("");
 
-  const matchesSearch =
-    video.title.toLowerCase().includes(query) ||
-    video.channel.toLowerCase().includes(query) ||
-    video.thumbnail.toLowerCase().includes(query);
+        const response = await fetch(
+          "http://localhost:5000/api/videos",
+          { signal: controller.signal }
+        );
 
-  const matchesCategory =
-    selectedCategory === "All" ||
-    video.category === selectedCategory;
+        if (!response.ok) {
+          throw new Error("Failed to fetch videos");
+        }
 
-  return matchesSearch && matchesCategory;
-});
+        const result = await response.json();
+
+        const formattedVideos = result.data.map((video) => ({
+          ...video,
+          id: video._id,
+          image: video.thumbnail,
+          views: formatViews(video.views),
+        }));
+
+        setVideos(formattedVideos);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchVideos();
+
+    return () => controller.abort();
+  }, []);
+
+  // Format video views
+  function formatViews(views) {
+    if (views >= 1000000) {
+      return `${(views / 1000000).toFixed(1)}M`;
+    }
+
+    if (views >= 1000) {
+      return `${Math.round(views / 1000)}K`;
+    }
+
+    return String(views);
+  }
+
+  // Apply category and search filters
+  const filteredVideos = videos.filter((video) => {
+    const matchesCategory =
+      selectedCategory === "All" ||
+      video.category === selectedCategory;
+
+    const search = (searchTerm || "").trim().toLowerCase();
+
+    const matchesSearch =
+      video.title.toLowerCase().includes(search) ||
+      video.channel.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <main className="home">
-    <CategoryBar
-  selectedCategory={selectedCategory}
-  onCategoryChange={setSelectedCategory}
-/>
+      <CategoryBar
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+      />
 
       <section className="video-grid" aria-label="Recommended videos">
-        {filteredVideos.map((video) => (
-          <VideoCard key={video.id} video={video} />
-        ))}
+        {loading ? (
+          <p>Loading videos...</p>
+        ) : error ? (
+          <div className="no-results">
+            <h2>Unable to load videos</h2>
+            <p>{error}. Please check whether your backend server is running.</p>
+          </div>
+        ) : filteredVideos.length > 0 ? (
+          filteredVideos.map((video) => (
+            <VideoCard key={video.id} video={video} />
+          ))
+        ) : (
+          <div className="no-results">
+            <h2>No videos found</h2>
+            <p>
+              Try searching with a different title or selecting
+              another category.
+            </p>
+          </div>
+        )}
       </section>
-
-      {filteredVideos.length === 0 && (
-        <p className="no-results">No videos found.</p>
-      )}{filteredVideos.length === 0 && (
-  <div className="no-results">
-    <h2>No videos found</h2>
-
-    <p>
-      No videos match your current search and category filters.
-    </p>
-
-    <button
-      type="button"
-      onClick={() => {
-        setSelectedCategory("All");
-      }}
-    >
-      Clear category
-    </button>
-  </div>
-)}
     </main>
   );
 }

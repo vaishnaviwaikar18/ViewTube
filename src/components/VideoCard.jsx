@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 
 function VideoCard({ video }) {
@@ -9,7 +10,14 @@ function VideoCard({ video }) {
         aria-label={`Watch ${video.title}`}
       >
         <div className="video-card__thumbnail">
-          <span>{video.thumbnail}</span>
+          <img
+            src={video.image}
+            alt={video.title}
+            loading="lazy"
+          />
+          <span className="video-card__duration">
+            {video.duration}
+          </span>
         </div>
 
         <div className="video-card__details">

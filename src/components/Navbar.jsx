@@ -1,11 +1,48 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 function Navbar({ onSearch }) {
   const [searchTerm, setSearchTerm] = useState("");
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("user"));
+    } catch {
+      return null;
+    }
+  });
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const updateUser = () => {
+      try {
+        setUser(JSON.parse(localStorage.getItem("user")));
+      } catch {
+        setUser(null);
+      }
+    };
+
+    window.addEventListener("authChanged", updateUser);
+    window.addEventListener("storage", updateUser);
+
+    return () => {
+      window.removeEventListener("authChanged", updateUser);
+      window.removeEventListener("storage", updateUser);
+    };
+  }, []);
 
   function handleSubmit(event) {
     event.preventDefault();
     onSearch(searchTerm);
+  }
+
+  function handleLogout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    setUser(null);
+    navigate("/login");
   }
 
   return (
@@ -15,10 +52,10 @@ function Navbar({ onSearch }) {
           ☰
         </button>
 
-        <a href="/" className="navbar__logo">
+        <Link to="/" className="navbar__logo">
           <span className="navbar__logo-icon">▶</span>
           <span>ViewTube</span>
-        </a>
+        </Link>
       </div>
 
       <form className="navbar__search" onSubmit={handleSubmit}>
@@ -36,9 +73,22 @@ function Navbar({ onSearch }) {
       </form>
 
       <div className="navbar__actions">
-        <button aria-label="Create">＋</button>
-        <button aria-label="Notifications">🔔</button>
-        <button aria-label="Profile">👤</button>
+        {user ? (
+          <>
+            <Link to="/upload" title="Upload video">＋</Link>
+            <span className="navbar__username">
+              Hi, {user.name}
+            </span>
+            <button onClick={handleLogout}>
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Sign Up</Link>
+          </>
+        )}
       </div>
     </header>
   );

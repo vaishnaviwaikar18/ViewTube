@@ -1,3 +1,4 @@
+
 export const videos = [
   {
     id: 1,
@@ -7,6 +8,9 @@ export const videos = [
     uploaded: "2 days ago",
     thumbnail: "React JS",
     category: "Education",
+    image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=640",
+    duration: "18:24",
+    videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     description:
       "Learn the fundamentals of React JS and build modern user interfaces with reusable components.",
   },
@@ -18,6 +22,9 @@ export const videos = [
     uploaded: "5 days ago",
     thumbnail: "JavaScript",
     category: "Education",
+    image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=640",
+    duration: "18:24",
+    videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     description:
       "Practice JavaScript by building simple and useful projects from scratch.",
   },
@@ -29,6 +36,9 @@ export const videos = [
     uploaded: "1 week ago",
     thumbnail: "Technology",
     category: "Technology",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=640",
+    duration: "16:24",
+    videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     description:
       "Understand how the internet works, from your browser to servers and networks.",
   },
@@ -40,6 +50,9 @@ export const videos = [
     uploaded: "3 days ago",
     thumbnail: "Web Development",
     category: "Education",
+    image: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=640",
+    duration: "15:24",
+    videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     description:
       "Create your first website and learn the basic concepts of modern web development.",
   },
@@ -51,6 +64,9 @@ export const videos = [
     uploaded: "4 days ago",
     thumbnail: "Python",
     category: "Education",
+    image: "https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=640",
+    duration: "15:24",
+    videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     description:
       "Start learning Python programming with variables, conditions, loops, functions, and more.",
   },
@@ -62,6 +78,9 @@ export const videos = [
     uploaded: "1 week ago",
     thumbnail: "Git & GitHub",
     category: "Technology",
+    image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=640",
+    duration: "15:24",
+    videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     description:
       "Learn Git and GitHub fundamentals including repositories, commits, branches, and collaboration.",
   },
